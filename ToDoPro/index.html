@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do Pro - Gestion de Taches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== NOTIFICATIONS ===================== -->
+<div id="notification-container"></div>
+
+<!-- ===================== PAGE D'ACCUEIL ===================== -->
+<section id="page-accueil" class="page active">
+
+    <div class="accueil-bg">
+        <img src="images/hero.jfif" alt="" class="accueil-bg-img">
+        <div class="accueil-bg-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/hero.jfif" alt="Logo" class="nav-logo">
+                <span>To Do Pro</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" onclick="showPage('login')">Connexion</button>
+                <button class="btn btn-primary" onclick="showPage('inscription')">S'inscrire</button>
+                <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="btn btn-ghost btn-block" onclick="showPage('login'); toggleMobileMenu();">Connexion</button>
+        <button class="btn btn-primary btn-block" onclick="showPage('inscription'); toggleMobileMenu();">S'inscrire</button>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-bolt"></i> Productivite Boostee</span>
+            <h1>Gerez vos taches<br><span class="gradient-text">comme un pro</span></h1>
+            <p>Organisez, priorisez et accomplissez vos objectifs. Vos donnees restent privees dans votre navigateur.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary btn-lg" onclick="showPage('inscription')"><i class="fas fa-rocket"></i> Commencer</button>
+                <button class="btn btn-glass btn-lg" onclick="showPage('login')"><i class="fas fa-play"></i> Se connecter</button>
+            </div>
+            <div class="hero-features">
+                <span><i class="fas fa-shield-alt"></i> 100% Prive</span>
+                <span><i class="fas fa-bolt"></i> Ultra Rapide</span>
+                <span><i class="fas fa-mobile-alt"></i> Multi-Appareil</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-features">
+        <h2>Pourquoi <span class="gradient-text">To Do Pro</span> ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-magic"></i></div>
+                <h3>Interface Intuitive</h3>
+                <p>Design moderne pour une productivite maximale.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3>Recherche & Filtres</h3>
+                <p>Trouvez vos taches instantanement.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-moon"></i></div>
+                <h3>Mode Sombre</h3>
+                <p>Travaillez confortablement a tout moment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Donnees Privees</h3>
+                <p>Tout reste dans votre navigateur.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="home-footer">
+        <p>&copy; 2026 To Do Pro. Tous droits reserves.</p>
+    </footer>
+</section>
+
+<!-- ===================== PAGE CONNEXION ===================== -->
+<section id="page-login" class="page">
+    <div class="auth-page">
+        <div class="auth-left">
+            <img src="images/hero.jfif" alt="To Do Pro" class="auth-bg-img">
+            <div class="auth-left-overlay"></div>
+            <div class="auth-left-content">
+                <img src="images/hero.jfif" alt="Logo" class="auth-left-logo">
+                <h2>To Do Pro</h2>
+                <p>Gerez vos taches comme un pro</p>
+            </div>
+        </div>
+        <div class="auth-right">
+            <button class="back-btn" onclick="showPage('accueil')"><i class="fas fa-arrow-left"></i> Retour</button>
+            <div class="auth-card">
+                <h1>Bienvenue</h1>
+                <p class="auth-subtitle">Connectez-vous a votre compte</p>
+
+                <button class="btn btn-google btn-block" onclick="handleGoogleLogin()">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Continuer avec Google
+                </button>
+
+                <div class="divider"><span>ou</span></div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Adresse Gmail</label>
+                        <input type="email" id="login-email" placeholder="exemple@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Mot de passe</label>
+                        <div class="password-field">
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                            <button type="button" class="eye-btn" onclick="togglePasswordVisibility('login-password')"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+                </form>
+                <p class="auth-footer">Pas encore de compte ? <a href="#" onclick="showPage('inscription')">S'inscrire</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PAGE INSCRIPTION ===================== -->
+<section id="page-inscription" class="page">
+    <div class="auth-page">
+        <div class="auth-left">
+            <img src="images/hero.jfif" alt="To Do Pro" class="auth-bg-img">
+            <div class="auth-left-overlay"></div>
+            <div class="auth-left-content">
+                <img src="images/hero.jfif" alt="Logo" class="auth-left-logo">
+                <h2>To Do Pro</h2>
+                <p>Rejoignez-nous et boostez votre productivite</p>
+            </div>
+        </div>
+        <div class="auth-right">
+            <button class="back-btn" onclick="showPage('accueil')"><i class="fas fa-arrow-left"></i> Retour</button>
+            <div class="auth-card">
+                <h1>Creer un compte</h1>
+                <p class="auth-subtitle">Rejoignez To Do Pro aujourd'hui</p>
+
+                <button class="btn btn-google btn-block" onclick="handleGoogleLogin()">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Continuer avec Google
+                </button>
+
+                <div class="divider"><span>ou</span></div>
+
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Nom d'affichage</label>
+                        <input type="text" id="register-name" placeholder="Ex: Mohamed" required>
+                        <small class="form-hint">Le nom qui apparaitra sur votre tableau de bord</small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fab fa-google"></i> Adresse Gmail</label>
+                        <input type="email" id="register-email" placeholder="exemple@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Mot de passe</label>
+                        <div class="password-field">
+                            <input type="password" id="register-password" placeholder="••••••••" required minlength="6">
+                            <button type="button" class="eye-btn" onclick="togglePasswordVisibility('register-password')"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="password-strength" id="password-strength"></div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirmer</label>
+                        <input type="password" id="register-confirm" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fas fa-user-plus"></i> Creer mon compte</button>
+                </form>
+                <p class="auth-footer">Deja un compte ? <a href="#" onclick="showPage('login')">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TABLEAU DE BORD ===================== -->
+<section id="page-dashboard" class="page">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="images/hero.jfif" alt="Logo" class="sidebar-logo">
+            <span>To Do Pro</span>
+            <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-user">
+            <div class="avatar" id="user-avatar">JD</div>
+            <div class="sidebar-user-info">
+                <strong id="user-name-display">Jean Dupont</strong>
+                <small id="user-email-display">jean@email.com</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-item active" data-cat="all" onclick="filterByCategory('all', this)"><i class="fas fa-th-large"></i><span>Toutes les taches</span></a>
+            <a class="nav-item" data-cat="work" onclick="filterByCategory('work', this)"><i class="fas fa-briefcase"></i><span>Travail</span></a>
+            <a class="nav-item" data-cat="personal" onclick="filterByCategory('personal', this)"><i class="fas fa-home"></i><span>Personnel</span></a>
+            <a class="nav-item" data-cat="health" onclick="filterByCategory('health', this)"><i class="fas fa-heartbeat"></i><span>Sante</span></a>
+            <a class="nav-item" data-cat="study" onclick="filterByCategory('study', this)"><i class="fas fa-graduation-cap"></i><span>Etudes</span></a>
+            <a class="nav-item" data-cat="other" onclick="filterByCategory('other', this)"><i class="fas fa-ellipsis-h"></i><span>Autre</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-ghost btn-block" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Deconnexion</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h2 id="page-title">Toutes les taches</h2>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+                <div class="topbar-user">
+                    <div class="avatar avatar-sm" id="user-avatar-top">JD</div>
+                    <span id="user-name-top">Jean</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+            <div class="stats-row">
+                <div class="stat-card stat-purple"><div class="stat-icon"><i class="fas fa-list-check"></i></div><div><strong id="stat-total">0</strong><small>Taches totales</small></div></div>
+                <div class="stat-card stat-green"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div><strong id="stat-done">0</strong><small>Terminees</small></div></div>
+                <div class="stat-card stat-orange"><div class="stat-icon"><i class="fas fa-spinner"></i></div><div><strong id="stat-progress">0</strong><small>En cours</small></div></div>
+                <div class="stat-card stat-red"><div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div><div><strong id="stat-pending">0</strong><small>En attente</small></div></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Rechercher une tache..." oninput="renderTasks()">
+                </div>
+                <div class="toolbar-filters">
+                    <select id="filter-status" onchange="renderTasks()">
+                        <option value="all">Tous les statuts</option>
+                        <option value="pending">En attente</option>
+                        <option value="progress">En cours</option>
+                        <option value="done">Terminee</option>
+                    </select>
+                    <select id="filter-priority" onchange="renderTasks()">
+                        <option value="all">Toutes les priorites</option>
+                        <option value="high">Haute</option>
+                        <option value="medium">Moyenne</option>
+                        <option value="low">Basse</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openTaskModal()"><i class="fas fa-plus"></i> <span class="desktop-only">Nouvelle tache</span><span class="mobile-only">Ajouter</span></button>
+                </div>
+            </div>
+
+            <div id="tasks-container">
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Aucune tache</h3>
+                    <p>Commencez par ajouter votre premiere tache !</p>
+                    <button class="btn btn-primary" onclick="openTaskModal()"><i class="fas fa-plus"></i> Ajouter une tache</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- ===================== MODAL TACHE ===================== -->
+<div class="modal-overlay" id="task-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modal-title"><i class="fas fa-plus-circle"></i> Nouvelle tache</h2>
+            <button class="modal-close" onclick="closeTaskModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="task-form" onsubmit="handleTaskSubmit(event)">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Titre</label>
+                    <input type="text" id="task-title" placeholder="Ex: Finir le projet" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="task-description" placeholder="Decrivez la tache..." rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Categorie</label>
+                        <select id="task-category" required>
+                            <option value="work">Travail</option>
+                            <option value="personal">Personnel</option>
+                            <option value="health">Sante</option>
+                            <option value="study">Etudes</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-flag"></i> Priorite</label>
+                        <select id="task-priority" required>
+                            <option value="low">Basse</option>
+                            <option value="medium" selected>Moyenne</option>
+                            <option value="high">Haute</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Statut</label>
+                        <select id="task-status" required>
+                            <option value="pending">En attente</option>
+                            <option value="progress">En cours</option>
+                            <option value="done">Terminee</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Echeance</label>
+                        <input type="date" id="task-date">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="closeTaskModal()">Annuler</button>
+                <button type="submit" class="btn btn-primary" id="task-submit-btn"><i class="fas fa-plus"></i> Ajouter</button>
+            </div>
+            <input type="hidden" id="task-edit-id" value="">
+        </form>
+    </div>
+</div>
+
+<!-- ===================== MODAL SUPPRESSION ===================== -->
+<div class="modal-overlay" id="delete-modal">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h2><i class="fas fa-exclamation-triangle" style="color:var(--red)"></i> Confirmer</h2>
+            <button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body center">
+            <p>Voulez-vous vraiment supprimer cette tache ?</p>
+            <small>Cette action est irreversible.</small>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeDeleteModal()">Annuler</button>
+            <button class="btn btn-danger" id="confirm-delete-btn"><i class="fas fa-trash"></i> Supprimer</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
